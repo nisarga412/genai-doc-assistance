@@ -1,0 +1,144 @@
+/*
+ * src/index.css
+ *
+ * Global styles. Tailwind CSS directives are imported here.
+ * Also defines global scrollbar styling and CSS custom properties.
+ */
+
+/* Import Tailwind's base reset, component styles, and utility classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   GOOGLE FONTS
+   Inter for UI text, JetBrains Mono for code snippets
+   (also loaded in index.html for performance — this is a fallback)
+============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================================
+   BASE STYLES
+============================================================================ */
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#070b14] text-slate-200 min-h-screen;
+  }
+
+  /* Code elements use JetBrains Mono */
+  code, pre, kbd, samp {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500/70 ring-offset-2 ring-offset-slate-950;
+  }
+}
+
+/* ============================================================================
+   CUSTOM SCROLLBAR — Dark themed, slim scrollbar
+============================================================================ */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 116, 139, 0.3);
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 116, 139, 0.5);
+  }
+
+  /* Firefox */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
+  }
+}
+
+/* ============================================================================
+   GLASSMORPHISM COMPONENT — reusable glass card style
+============================================================================ */
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-md bg-slate-900/40 border border-slate-700/50 rounded-2xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:bg-slate-900/60 hover:border-slate-600/60 transition-all duration-300;
+  }
+
+  /* Gradient text for headings */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+
+  /* Glowing button style */
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-xl font-semibold text-sm text-white
+           bg-gradient-to-r from-primary-600 to-purple-600
+           hover:from-primary-500 hover:to-purple-500
+           shadow-glow hover:shadow-glow-lg
+           transition-all duration-200;
+  }
+
+  /* Subtle button style */
+  .btn-secondary {
+    @apply px-4 py-2 rounded-xl font-medium text-sm text-slate-300
+           bg-slate-800/60 border border-slate-700/40
+           hover:bg-slate-700/60 hover:text-white
+           transition-all duration-200;
+  }
+}
+
+/* ============================================================================
+   ANIMATION — bouncing dots for AI loading indicator
+   (Tailwind keyframes defined here as supplement to tailwind.config.ts)
+============================================================================ */
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   PROSE OVERRIDES — Ensure markdown renders nicely in dark mode
+   (supplements the Tailwind Typography prose classes used in components)
+============================================================================ */
+.prose pre {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose table th,
+.prose table td {
+  border: 1px solid rgba(51, 65, 85, 0.6);
+}

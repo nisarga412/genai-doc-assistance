@@ -1,0 +1,57 @@
+# ==============================================================================
+# GenAI Document Assistant — Backend Dependencies
+# ==============================================================================
+# Install with: pip install -r requirements.txt
+# Requires Python 3.12+
+
+# ------------------------------------------------------------------------------
+# WEB FRAMEWORK
+# FastAPI: Modern async Python web framework
+# Uvicorn: ASGI server to run FastAPI
+# python-multipart: Required for file upload support in FastAPI
+# ------------------------------------------------------------------------------
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+
+# ------------------------------------------------------------------------------
+# DATA VALIDATION & SETTINGS
+# Pydantic v2: Data validation, serialization, and settings management
+# pydantic-settings: Loads config from .env files into Pydantic models
+# ------------------------------------------------------------------------------
+pydantic==2.7.4
+pydantic-settings==2.3.4
+
+# ------------------------------------------------------------------------------
+# DOCUMENT PARSING
+# PyPDF2: Extract text from PDF files
+# python-docx: Extract text from DOCX (Microsoft Word) files
+# chardet: Detect encoding of TXT files
+# ------------------------------------------------------------------------------
+PyPDF2==3.0.1
+python-docx==1.1.2
+chardet==5.2.0
+
+# ------------------------------------------------------------------------------
+# AI PROVIDER SDKs
+# google-genai: Official Google Gemini Python SDK
+# ------------------------------------------------------------------------------
+google-genai
+
+# ------------------------------------------------------------------------------
+# UTILITIES
+# python-dotenv: Load .env file variables into os.environ
+# aiofiles: Async file I/O (used with FastAPI for file handling)
+# ------------------------------------------------------------------------------
+python-dotenv==1.0.1
+aiofiles==23.2.1
+
+# ------------------------------------------------------------------------------
+# TESTING
+# pytest: Testing framework
+# pytest-asyncio: Async test support
+# httpx: Async HTTP client used by FastAPI's TestClient
+# ------------------------------------------------------------------------------
+pytest==8.2.2
+pytest-asyncio==0.23.7
+httpx==0.27.0
